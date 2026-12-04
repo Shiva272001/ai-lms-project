@@ -30,6 +30,10 @@ DATABASE_URL = os.getenv(
     "sqlite:///./lms_local.db"
 )
 
+# Normalize legacy postgres:// scheme for SQLAlchemy 2.x compatibility
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 
 # -------------------------------
 # DATABASE ENGINE
