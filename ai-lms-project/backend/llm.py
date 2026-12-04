@@ -29,7 +29,7 @@ def get_llm(temperature=0.4, provider=None):
     elif provider in ["gemini", "google"]:
         return ChatGoogleGenerativeAI(
             google_api_key=os.getenv("GOOGLE_API_KEY"),
-            model="gemini-3.5-flash-lite",
+            model="ggemini-3.8-flash",
             temperature=temperature,
         )
 
