@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 
-from llm import get_llm
+from llm import get_llm, extract_text
 
 
 # =========================================================
@@ -97,7 +97,7 @@ def ask_doubt(req: ChatRequest):
 
     # Return answer
     return {
-        "answer": response.content,
+        "answer": extract_text(response),
         "session_id": req.session_id
     }
 
